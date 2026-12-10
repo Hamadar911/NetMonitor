@@ -3,6 +3,7 @@ package com.netmonitor.app;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.provider.Settings;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -63,6 +64,15 @@ public class MainActivity extends Activity {
             if (running) stopMonitor(); else requestAndStart();
         });
         root.addView(toggle, new LinearLayout.LayoutParams(-1, -2));
+
+        Button usageAccess = new Button(this);
+        usageAccess.setAllCaps(false);
+        usageAccess.setText(getString(R.string.usage_access));
+        usageAccess.setOnClickListener(v -> {
+            try { startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)); }
+            catch (Exception e) { status.setText(getString(R.string.usage_access_error)); }
+        });
+        root.addView(usageAccess, new LinearLayout.LayoutParams(-1, -2));
 
         TextView note = new TextView(this);
         note.setText(getString(R.string.note)); note.setTextSize(13); note.setTextColor(0xff6d8190);

@@ -17,4 +17,12 @@
     <string name="notification_stop">إيقاف</string>
     <string name="unit_kbs">ك.ب/ث</string>
     <string name="unit_mbs">م.ب/ث</string>
+    <string name="usage_access">السماح بالوصول إلى بيانات الاستخدام</string>
+    <string name="usage_access_error">تعذر فتح إعدادات صلاحية الاستخدام.</string>
+    <string name="usage_permission_missing">فعّل صلاحية الوصول إلى بيانات الاستخدام من إعدادات التطبيق لعرض إجمالي اليوم والشهر.</string>
+    <string name="usage_month">استهلاك الشهر الحالي</string>
+    <string name="usage_today">استهلاك اليوم</string>
+    <string name="usage_mobile">بيانات الهاتف</string>
+    <string name="usage_wifi">الواي فاي</string>
+    <string name="usage_total">الإجمالي</string>
 </resources>

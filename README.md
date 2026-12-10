@@ -1,25 +1,30 @@
-# Net Monitor (Android Java)
+# Net Monitor — updated Android project
 
-Standalone Android 11+ project for Samsung and other Android devices.
+Android Java project for Android 11+.
 
-## Current behavior
-- Samples device-wide receive/transmit byte counters every 250 ms.
-- Shows a persistent foreground-service notification with download/upload speeds.
-- Notification channel requests public lock-screen visibility; actual display depends on Android/Samsung lock-screen notification settings.
-- Restarts monitoring after reboot only if monitoring was enabled before reboot.
-- Arabic and English resources follow the device locale.
-- Measures combined device traffic (Wi-Fi + mobile); it does not yet split the totals by transport or per app.
+## Features
+- Samples device-wide live receive/transmit speed every 250 ms.
+- Persistent foreground notification with live download/upload rates.
+- Expanded notification includes current-month and today totals for Mobile Data, Wi-Fi, and combined usage.
+- Refreshes usage totals every 30 seconds and live speed notification about once per second.
+- Attempts a compact numeric rate in the status-bar notification icon. Android/Samsung controls icon sizing and may render the icon very small or monochrome; arbitrary text beside the clock is not a supported Android app API.
+- Restarts monitoring after reboot only if previously enabled.
+- Arabic and English resources follow device locale.
 
-## Platform limits
-A normal third-party app cannot put arbitrary live text directly beside the status-bar clock, Wi-Fi, or battery icons. Android shows the app's small status-bar notification icon; the numeric speeds are in the ongoing notification. Android/Samsung may throttle visible notification updates, so 250 ms is the sampling interval, not a promise that the notification text refreshes four times per second. The service refreshes the notification no more than once per second to avoid excessive updates.
+## Required setup
+1. Install and open Net Monitor.
+2. Tap **Enable usage access** and enable Usage access for Net Monitor in Android Settings.
+3. Return to the app and start monitoring.
+4. Expand the persistent notification to see monthly and daily totals.
 
-The app cannot override a user's lock-screen privacy choice. It requests public visibility, but if Samsung is configured to hide notification content, Android may redact the speed text. The user must allow this app's notification content on the lock screen in system settings.
+## Important Android limitations
+- Android's `NetworkStatsManager` usage history is protected by the special Usage Access setting. Without it, totals are not available.
+- Wi-Fi usage is queried from Android's device network statistics.
+- Mobile usage can be unavailable on some Android/Samsung/carrier builds because the system requires a subscriber identifier that ordinary apps are not always allowed to read. If the carrier/build denies the query, mobile totals may show zero; this is an OS restriction, not a calculated estimate.
+- The app reports combined device traffic for live speed. Usage totals are queried separately for Wi-Fi and Mobile Data from Android's network history.
+- A third-party app cannot force arbitrary text into the status bar beside the clock. This project uses the notification's small icon as a compact numeric indicator, but Samsung/Android may simplify or hide it depending on status-bar settings and available space.
+- Lock-screen content follows the user's Android/Samsung privacy settings. The app cannot override a choice to hide notification content.
+- Android may throttle visible notification refreshes. 250 ms is the sampling interval, not a guarantee that the UI updates four times per second.
 
 ## Build
-Open this folder in Android Studio with JDK 17, or push it to GitHub and run the included Actions workflow. The workflow produces a debug APK (not a signed release).
-
-## Samsung setup
-1. Install and open the app.
-2. Tap Start monitoring and allow notifications.
-3. In Settings > Notifications > Lock screen notifications, allow this app's content if desired.
-4. In Settings > Apps > Net Monitor > Battery, allow background activity / unrestricted use if Samsung stops the service.
+Push this project to GitHub. The Actions workflow builds `app-debug.apk` and uploads it as `NetMonitor-debug-apk`.

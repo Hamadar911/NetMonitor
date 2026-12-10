@@ -17,4 +17,12 @@
     <string name="notification_stop">Stop</string>
     <string name="unit_kbs">KB/s</string>
     <string name="unit_mbs">MB/s</string>
+    <string name="usage_access">Enable usage access for network totals</string>
+    <string name="usage_access_error">Could not open usage access settings.</string>
+    <string name="usage_permission_missing">Enable Usage access in the app settings to show daily and monthly totals.</string>
+    <string name="usage_month">This month</string>
+    <string name="usage_today">Today</string>
+    <string name="usage_mobile">Mobile data</string>
+    <string name="usage_wifi">Wi-Fi</string>
+    <string name="usage_total">Total</string>
 </resources>
