@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">مراقب الإنترنت</string>
+    <string name="title">مراقب الإنترنت</string>
+    <string name="subtitle">قياس سرعة الإنترنت لحظيًا</string>
+    <string name="start">بدء المراقبة</string>
+    <string name="stop">إيقاف المراقبة</string>
+    <string name="running">المراقبة تعمل الآن</string>
+    <string name="stopped">المراقبة متوقفة</string>
+    <string name="download">تحميل</string>
+    <string name="upload">رفع</string>
+    <string name="interval">معدل أخذ القراءة</string>
+    <string name="interval_value">٢٥٠ مللي ثانية (٤ قراءات في الثانية)</string>
+    <string name="note">سيظل الإشعار مستمرًا. قد يقيّد أندرويد سرعة تحديث النص الظاهر في الإشعار.</string>
+    <string name="notification_title">سرعة الإنترنت</string>
+    <string name="notification_channel">مراقبة الشبكة المباشرة</string>
+    <string name="notification_channel_desc">إشعار مستمر يعرض سرعة التحميل والرفع الحالية.</string>
+    <string name="notification_stop">إيقاف</string>
+    <string name="unit_kbs">ك.ب/ث</string>
+    <string name="unit_mbs">م.ب/ث</string>
+</resources>

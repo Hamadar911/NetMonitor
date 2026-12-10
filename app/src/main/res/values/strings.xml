@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Net Monitor</string>
+    <string name="title">Net Monitor</string>
+    <string name="subtitle">Live internet speed monitor</string>
+    <string name="start">Start monitoring</string>
+    <string name="stop">Stop monitoring</string>
+    <string name="running">Monitoring is running</string>
+    <string name="stopped">Monitoring is stopped</string>
+    <string name="download">Download</string>
+    <string name="upload">Upload</string>
+    <string name="interval">Sampling interval</string>
+    <string name="interval_value">250 ms (4 readings/second)</string>
+    <string name="note">The system notification is kept ongoing. Android may limit how often its visible text refreshes.</string>
+    <string name="notification_title">Internet speed</string>
+    <string name="notification_channel">Live network monitor</string>
+    <string name="notification_channel_desc">Persistent notification showing current download and upload speed.</string>
+    <string name="notification_stop">Stop</string>
+    <string name="unit_kbs">KB/s</string>
+    <string name="unit_mbs">MB/s</string>
+</resources>
