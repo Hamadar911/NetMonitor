@@ -124,7 +124,7 @@ public class SpeedService extends Service {
                 rx = bucket.getRxBytes();
                 tx = bucket.getTxBytes();
             }
-        } catch (RuntimeException ignored) {
+        } catch (Exception ignored) {
             // Keep the last successfully obtained reading if access is restricted.
         }
         return new long[]{rx, tx};
